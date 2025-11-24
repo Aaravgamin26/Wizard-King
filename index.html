@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Wizard King | Kayden Wong</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=IM+Fell+English:ital@0;1&family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --midnight: #0a0e27;
+            --deep-blue: #1a1f3a;
+            --royal-purple: #4a148c;
+            --mystic-purple: #7b2cbf;
+            --gold: #ffd700;
+            --pale-gold: #fff4cc;
+            --silver: #c0c0c0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Crimson Text', serif;
+            background: var(--midnight);
+            color: var(--pale-gold);
+            overflow-x: hidden;
+            line-height: 1.7;
+        }
+
+        .dark {
+            --midnight: #0a0e27;
+            --deep-blue: #1a1f3a;
+        }
+
+        /* Animated starfield background */
+        .starfield {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: linear-gradient(180deg, #0a0e27 0%, #1a1f3a 50%, #2d1b4e 100%);
+        }
+
+        .star {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 3s infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.5); }
+        }
+
+        .shooting-star {
+            position: absolute;
+            height: 2px;
+            background: linear-gradient(90deg, #fff, transparent);
+            animation: shoot 3s linear infinite;
+        }
+
+        @keyframes shoot {
+            0% { transform: translateX(0) translateY(0); opacity: 1; }
+            100% { transform: translateX(-500px) translateY(300px); opacity: 0; }
+        }
+
+        /* Magical particles */
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: var(--gold);
+            border-radius: 50%;
+            animation: float 6s infinite ease-in-out;
+            opacity: 0.6;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) translateX(0); }
+            25% { transform: translateY(-30px) translateX(10px); }
+            50% { transform: translateY(-60px) translateX(-10px); }
+            75% { transform: translateY(-30px) translateX(15px); }
+        }
+
+        /* Main content */
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        header {
+            text-align: center;
+            padding: 4rem 1rem 2rem;
+            animation: fadeInDown 1.5s ease-out;
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1 {
+            font-family: 'Cinzel Decorative', cursive;
+            font-size: clamp(2.5rem, 8vw, 5rem);
+            font-weight: 900;
+            color: var(--gold);
+            text-shadow: 0 0 20px rgba(255, 215, 0, 0.5),
+                         0 0 40px rgba(255, 215, 0, 0.3);
+            margin-bottom: 0.5rem;
+            letter-spacing: 0.05em;
+        }
+
+        .subtitle {
+            font-family: 'IM Fell English', serif;
+            font-size: clamp(1.2rem, 3vw, 1.8rem);
+            color: var(--silver);
+            font-style: italic;
+            margin-bottom: 1rem;
+            animation: fadeIn 2s ease-out 0.5s both;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .divider {
+            width: 200px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+            margin: 2rem auto;
+            animation: glow 2s ease-in-out infinite;
+        }
+
+        @keyframes glow {
+            0%, 100% { opacity: 0.5; box-shadow: 0 0 5px var(--gold); }
+            50% { opacity: 1; box-shadow: 0 0 20px var(--gold); }
+        }
+
+        section {
+            margin: 4rem 0;
+            padding: 3rem 2rem;
+            background: rgba(26, 31, 58, 0.6);
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            animation: fadeInUp 1s ease-out;
+            animation-fill-mode: both;
+        }
+
+        section:nth-child(2) { animation-delay: 0.2s; }
+        section:nth-child(3) { animation-delay: 0.4s; }
+        section:nth-child(4) { animation-delay: 0.6s; }
+        section:nth-child(5) { animation-delay: 0.8s; }
+        section:nth-child(6) { animation-delay: 1s; }
+        section:nth-child(7) { animation-delay: 1.2s; }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h2 {
+            font-family: 'IM Fell English', serif;
+            font-size: clamp(1.8rem, 4vw, 2.5rem);
+            color: var(--gold);
+            margin-bottom: 1.5rem;
+            text-align: center;
+            position: relative;
+        }
+
+        h2::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 3px;
+            background: var(--mystic-purple);
+            margin: 1rem auto 0;
+        }
+
+        p {
+            font-size: clamp(1rem, 2vw, 1.25rem);
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        .achievements {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .achievement-card {
+            background: rgba(74, 20, 140, 0.2);
+            border: 2px solid var(--mystic-purple);
+            border-radius: 10px;
+            padding: 2rem;
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .achievement-card:hover {
+            transform: translateY(-10px) scale(1.05);
+            box-shadow: 0 10px 30px rgba(123, 44, 191, 0.5);
+        }
+
+        .achievement-card h3 {
+            font-family: 'IM Fell English', serif;
+            font-size: 1.5rem;
+            color: var(--gold);
+            margin-bottom: 1rem;
+        }
+
+        .followers-section {
+            text-align: center;
+        }
+
+        .follower-count {
+            font-family: 'Cinzel Decorative', cursive;
+            font-size: clamp(3rem, 6vw, 4rem);
+            color: var(--gold);
+            text-shadow: 0 0 20px rgba(255, 215, 0, 0.6);
+            display: block;
+            margin: 2rem 0;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .supervisor-note {
+            background: rgba(74, 20, 140, 0.3);
+            border-left: 4px solid var(--gold);
+            padding: 1.5rem;
+            margin: 2rem auto;
+            max-width: 600px;
+            font-style: italic;
+            border-radius: 5px;
+        }
+
+        .supervisor-name {
+            color: var(--gold);
+            font-weight: 600;
+            font-style: normal;
+        }
+
+        .antagonist-section {
+            background: rgba(139, 0, 0, 0.2);
+            border: 2px solid rgba(255, 69, 0, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .antagonist-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: repeating-linear-gradient(
+                45deg,
+                transparent,
+                transparent 10px,
+                rgba(255, 69, 0, 0.05) 10px,
+                rgba(255, 69, 0, 0.05) 20px
+            );
+            animation: slide 20s linear infinite;
+        }
+
+        @keyframes slide {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+
+        .antagonist-section > * {
+            position: relative;
+            z-index: 1;
+        }
+
+        .chicken-king-title {
+            color: #ff6347;
+            text-shadow: 0 0 15px rgba(255, 99, 71, 0.5);
+        }
+
+        .defeat-counter {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 1rem;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+        }
+
+        .defeat-badge {
+            background: rgba(139, 0, 0, 0.3);
+            border: 2px solid #ff6347;
+            border-radius: 50%;
+            width: 80px;
+            height: 80px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Cinzel Decorative', cursive;
+            animation: wobble 3s ease-in-out infinite;
+        }
+
+        .defeat-badge .number {
+            font-size: 2rem;
+            color: #ff6347;
+            font-weight: bold;
+        }
+
+        .defeat-badge .label {
+            font-size: 0.6rem;
+            color: var(--pale-gold);
+            margin-top: 0.2rem;
+        }
+
+        @keyframes wobble {
+            0%, 100% { transform: rotate(-5deg); }
+            50% { transform: rotate(5deg); }
+        }
+
+        .failure-list {
+            max-width: 700px;
+            margin: 2rem auto;
+            text-align: left;
+        }
+
+        .failure-item {
+            background: rgba(139, 0, 0, 0.2);
+            border-left: 3px solid #ff6347;
+            padding: 1rem 1.5rem;
+            margin: 1rem 0;
+            border-radius: 5px;
+            transition: transform 0.3s ease;
+        }
+
+        .failure-item:hover {
+            transform: translateX(10px);
+            background: rgba(139, 0, 0, 0.3);
+        }
+
+        .failure-item strong {
+            color: #ff6347;
+        }
+
+        footer {
+            text-align: center;
+            padding: 3rem 1rem;
+            color: var(--silver);
+            font-size: 0.9rem;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .container {
+                padding: 1rem;
+            }
+
+            section {
+                padding: 2rem 1rem;
+            }
+
+            .achievements {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="starfield" id="starfield"></div>
+
+    <div class="container">
+        <header>
+            <h1>The Wizard King</h1>
+            <div class="subtitle">Kayden Wong, Master of the Arcane Arts</div>
+            <div class="divider"></div>
+        </header>
+
+        <section>
+            <h2>The Legend</h2>
+            <p>
+                In realms both mystical and mundane, the name <strong>Kayden Wong</strong> echoes through the halls of power.
+                Known to his countless followers as the <strong>Wizard King</strong>, he commands the arcane forces with
+                unparalleled mastery and wisdom beyond mortal comprehension.
+            </p>
+            <p>
+                His journey from humble beginnings to sovereign of the mystical arts is a tale whispered in reverence
+                by those who walk in his shadow and those who bask in his radiant guidance.
+            </p>
+        </section>
+
+        <section>
+            <h2>Powers & Achievements</h2>
+            <div class="achievements">
+                <div class="achievement-card">
+                    <h3>⚡ Master of Elements</h3>
+                    <p>Commands fire, water, earth, and air with mere thought, bending reality to his will.</p>
+                </div>
+                <div class="achievement-card">
+                    <h3>🔮 Seer of Futures</h3>
+                    <p>Peers beyond the veil of time, glimpsing possibilities yet to unfold.</p>
+                </div>
+                <div class="achievement-card">
+                    <h3>📚 Keeper of Knowledge</h3>
+                    <p>Guardian of ancient tomes and forbidden wisdom spanning millennia.</p>
+                </div>
+                <div class="achievement-card">
+                    <h3>👑 Ruler of Realms</h3>
+                    <p>Sovereign over mystical domains and commander of loyal followers.</p>
+                </div>
+                <div class="achievement-card">
+                    <h3>✨ Weaver of Destiny</h3>
+                    <p>Shapes the threads of fate itself, guiding souls toward their true purpose.</p>
+                </div>
+                <div class="achievement-card">
+                    <h3>🌟 Eternal Sage</h3>
+                    <p>Has walked the earth for countless ages, witnessing the rise and fall of civilizations.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="followers-section">
+            <h2>The Devoted Followers</h2>
+            <p>
+                Across the known world and beyond, countless souls pledge their allegiance to the Wizard King.
+                They seek his wisdom, draw strength from his power, and spread his teachings far and wide.
+            </p>
+            <span class="follower-count">∞</span>
+            <p style="color: var(--silver); font-style: italic;">
+                "His followers are as numerous as the stars themselves, each one a beacon of his eternal legacy."
+            </p>
+        </section>
+
+        <section>
+            <h2>The Sacred Guardians</h2>
+            <p>
+                The Wizard King's power is protected and amplified by his elite circle of guardians,
+                each sworn to defend the realm and uphold the mystical order. These chosen few form
+                an unbreakable shield around the throne of magic.
+            </p>
+            <div class="achievements">
+                <div class="achievement-card">
+                    <h3>🛡️ Guardian #1</h3>
+                    <p><strong style="color: var(--gold);">Abhu Singh</strong></p>
+                    <p style="font-size: 0.95rem; margin-top: 0.5rem;">First among equals, the Prime Guardian who stands at the Wizard King's right hand.</p>
+                </div>
+                <div class="achievement-card">
+                    <h3>⚔️ Guardian #2</h3>
+                    <p><strong style="color: var(--gold);">Ethem Beldagli</strong></p>
+                    <p style="font-size: 0.95rem; margin-top: 0.5rem;">The Second Sentinel, master of combat magic and strategic defense.</p>
+                </div>
+                <div class="achievement-card">
+                    <h3>⚡ Guardian #5</h3>
+                    <p><strong style="color: var(--gold);">Tommy Foster</strong></p>
+                    <p style="font-size: 0.95rem; margin-top: 0.5rem;">The Lightning Blade, swift enforcer of the Wizard King's justice.</p>
+                </div>
+                <div class="achievement-card">
+                    <h3>🗡️ Guardian #67</h3>
+                    <p><strong style="color: var(--gold);">Tom Hargreaves</strong></p>
+                    <p style="font-size: 0.95rem; margin-top: 0.5rem;">The Shadow Warden, protector of secrets and keeper of hidden pathways.</p>
+                </div>
+                <div class="achievement-card">
+                    <h3>📦 The Storage Unit</h3>
+                    <p><strong style="color: var(--gold);">Darren Tsui</strong></p>
+                    <p style="font-size: 0.95rem; margin-top: 0.5rem;">Custodian of all magical artifacts, relics, and treasures of the realm.</p>
+                </div>
+                <div class="achievement-card">
+                    <h3>💎 The Advisor</h3>
+                    <p><strong style="color: var(--gold);">Quinton Sin</strong></p>
+                    <p style="font-size: 0.95rem; margin-top: 0.5rem;">Counsel to the Wizard King, voice of reason in times of great decision.</p>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2>The High Council</h2>
+            <div class="supervisor-note">
+                <p>
+                    Under the watchful eye of <span class="supervisor-name">Aarav Jajoo</span>,
+                    Supreme Supervisor and Keeper of Balance, the Wizard King's powers are guided toward
+                    the greater good. Together, they maintain harmony between the mystical and mortal realms.
+                </p>
+            </div>
+            <p style="margin-top: 2rem;">
+                The partnership between the Wizard King and his esteemed supervisor represents the perfect
+                union of raw magical power and tempered wisdom, ensuring prosperity for all who dwell within
+                their sphere of influence.
+            </p>
+        </section>
+
+        <section class="antagonist-section">
+            <h2 class="chicken-king-title">⚠️ The Chicken King ⚠️</h2>
+            <p style="color: #ff6347; font-size: 1.3rem; font-weight: 600; margin-bottom: 1rem;">
+                Noah Aboujieb - The Eternal Failure
+            </p>
+            <p>
+                From the depths of delusion rises the self-proclaimed <strong style="color: #ff6347;">Chicken King</strong>,
+                a pathetic pretender who dares to challenge the mighty Wizard King. Time and time again, Noah Aboujieb
+                assembles his pitiful forces, hatches elaborate schemes, and launches futile attacks against the throne.
+            </p>
+            <p style="margin-top: 1rem;">
+                And time and time again... <strong style="color: #ff6347;">he fails spectacularly</strong>.
+            </p>
+
+            <div class="defeat-counter">
+                <div class="defeat-badge">
+                    <div class="number">∞</div>
+                    <div class="label">DEFEATS</div>
+                </div>
+                <div class="defeat-badge">
+                    <div class="number">0</div>
+                    <div class="label">VICTORIES</div>
+                </div>
+                <div class="defeat-badge">
+                    <div class="number">100%</div>
+                    <div class="label">FAILURE</div>
+                </div>
+            </div>
+
+            <div class="failure-list">
+                <h3 style="color: var(--gold); text-align: center; margin-bottom: 1.5rem; font-family: 'IM Fell English', serif;">
+                    Chronicle of Defeats
+                </h3>
+                <div class="failure-item">
+                    <strong>The Battle of the Enchanted Plains:</strong> The Chicken King's army of poultry minions
+                    scattered before a single gesture from the Wizard King's hand. He retreated clucking in terror.
+                </div>
+                <div class="failure-item">
+                    <strong>The Great Spell Duel:</strong> Noah's most powerful curse backfired, transforming him into
+                    an actual chicken for three weeks. The Wizard King merely laughed.
+                </div>
+                <div class="failure-item">
+                    <strong>The Siege of the Crystal Tower:</strong> The Chicken King's forces got lost on the way to
+                    the battle, ending up at a farmer's market instead. The Wizard King didn't even notice.
+                </div>
+                <div class="failure-item">
+                    <strong>The Prophecy Incident:</strong> Noah tried to rewrite ancient prophecies in his favor, but
+                    the scrolls rejected his touch and spontaneously combusted. Another embarrassing failure.
+                </div>
+                <div class="failure-item">
+                    <strong>The Dark Alliance Attempt:</strong> Every dark force the Chicken King tried to recruit
+                    laughed at him and joined the Wizard King instead. His reputation precedes him.
+                </div>
+            </div>
+
+            <p style="margin-top: 2rem; font-style: italic; color: var(--silver);">
+                Despite his endless string of humiliating defeats, the Chicken King persists in his folly,
+                providing endless amusement to the Wizard King's court. Some say he is less of a threat
+                and more of a court jester who doesn't realize he's the joke.
+            </p>
+            <p style="margin-top: 1rem; text-align: center; font-size: 1.1rem; color: #ff6347;">
+                🐔 <em>"Bawk bawk bawk..." - The Chicken King's battle cry before his next inevitable defeat</em> 🐔
+            </p>
+        </section>
+
+        <footer>
+            <div class="divider"></div>
+            <p>⭐ All Hail the Wizard King ⭐</p>
+            <p style="margin-top: 1rem; font-size: 0.8rem; opacity: 0.7;">
+                "In magic we trust, in wisdom we thrive."
+            </p>
+        </footer>
+    </div>
+
+    <script>
+        // Generate starfield
+        const starfield = document.getElementById('starfield');
+
+        // Create stars
+        for (let i = 0; i < 200; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            star.style.left = Math.random() * 100 + '%';
+            star.style.top = Math.random() * 100 + '%';
+            star.style.animationDelay = Math.random() * 3 + 's';
+            star.style.animationDuration = (2 + Math.random() * 3) + 's';
+            starfield.appendChild(star);
+        }
+
+        // Create shooting stars
+        for (let i = 0; i < 3; i++) {
+            const shootingStar = document.createElement('div');
+            shootingStar.className = 'shooting-star';
+            shootingStar.style.left = Math.random() * 100 + '%';
+            shootingStar.style.top = Math.random() * 50 + '%';
+            shootingStar.style.width = (50 + Math.random() * 100) + 'px';
+            shootingStar.style.animationDelay = Math.random() * 3 + 's';
+            shootingStar.style.animationDuration = (2 + Math.random() * 2) + 's';
+            starfield.appendChild(shootingStar);
+        }
+
+        // Create floating magical particles
+        for (let i = 0; i < 30; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.top = Math.random() * 100 + '%';
+            particle.style.animationDelay = Math.random() * 6 + 's';
+            particle.style.animationDuration = (4 + Math.random() * 4) + 's';
+            starfield.appendChild(particle);
+        }
+
+        // Dark mode support (automatically handled)
+        if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            document.documentElement.classList.add('dark');
+        }
+        window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', event => {
+            if (event.matches) {
+                document.documentElement.classList.add('dark');
+            } else {
+                document.documentElement.classList.remove('dark');
+            }
+        });
+    </script>
+</body>
+</html>
+
