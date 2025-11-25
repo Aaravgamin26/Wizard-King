@@ -363,6 +363,79 @@
             color: #ff6347;
         }
 
+        .origin-story-container {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.8s ease-out, opacity 0.6s ease-out;
+            opacity: 0;
+        }
+
+        .origin-story-container.expanded {
+            max-height: 5000px;
+            opacity: 1;
+        }
+
+        .origin-button {
+            display: block;
+            margin: 2rem auto;
+            padding: 1rem 3rem;
+            font-family: 'IM Fell English', serif;
+            font-size: 1.2rem;
+            color: var(--pale-gold);
+            background: linear-gradient(135deg, var(--royal-purple), var(--mystic-purple));
+            border: 2px solid var(--gold);
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(123, 44, 191, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .origin-button::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 215, 0, 0.2);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .origin-button:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .origin-button:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 10px 30px rgba(123, 44, 191, 0.6),
+                        0 0 20px rgba(255, 215, 0, 0.4);
+            border-color: var(--pale-gold);
+        }
+
+        .origin-button:active {
+            transform: translateY(-1px) scale(1.02);
+        }
+
+        .origin-button span {
+            position: relative;
+            z-index: 1;
+        }
+
+        .origin-button .icon {
+            display: inline-block;
+            transition: transform 0.3s ease;
+            margin-left: 0.5rem;
+        }
+
+        .origin-button.expanded .icon {
+            transform: rotate(180deg);
+        }
+
         footer {
             text-align: center;
             padding: 3rem 1rem;
@@ -407,6 +480,107 @@
                 His journey from humble beginnings to sovereign of the mystical arts is a tale whispered in reverence
                 by those who walk in his shadow and those who bask in his radiant guidance.
             </p>
+        </section>
+
+        <section>
+            <h2>⚡ The Origin Story ⚡</h2>
+            <p style="font-style: italic; color: var(--silver); margin-bottom: 2rem;">
+                Every legend begins somewhere. Discover the tale of how an ordinary soul became extraordinary.
+            </p>
+
+            <button class="origin-button" id="originButton" onclick="toggleOriginStory()">
+                <span>Reveal the Origin Story</span>
+                <span class="icon">▼</span>
+            </button>
+
+            <div class="origin-story-container" id="originStoryContainer">
+                <div style="max-width: 800px; margin: 2rem auto 0; text-align: left;">
+                    <h3 style="color: var(--gold); font-family: 'IM Fell English', serif; font-size: 1.4rem; margin: 2rem 0 1rem;">
+                        The Ordinary Days
+                    </h3>
+                    <p>
+                        Long ago, in a time before magic touched his fingertips, there lived an ordinary young man named
+                        <strong style="color: var(--gold);">Kayden Wong</strong>. He walked the same streets as any mortal,
+                        dreamed the same dreams, and knew nothing of the extraordinary destiny that awaited him. Yet even then,
+                        there was something different about him—a spark in his eyes, a curiosity that burned brighter than others.
+                    </p>
+
+                    <h3 style="color: var(--gold); font-family: 'IM Fell English', serif; font-size: 1.4rem; margin: 2rem 0 1rem;">
+                        The Bond of Brothers
+                    </h3>
+                    <p>
+                        By his side stood <strong style="color: var(--gold);">Aarav Jajoo</strong>, not merely a friend, but a
+                        brother in all but blood. Together they navigated the mundane world, unaware that their friendship would
+                        become the foundation of something far greater. Aarav possessed a wisdom beyond his years, a steady hand
+                        that would prove invaluable in the trials to come.
+                    </p>
+                    <p style="margin-top: 1rem;">
+                        "Where you have raw potential, I see purpose," Aarav often said. "Together, we are unstoppable."
+                    </p>
+
+                    <h3 style="color: var(--gold); font-family: 'IM Fell English', serif; font-size: 1.4rem; margin: 2rem 0 1rem;">
+                        The Awakening
+                    </h3>
+                    <p>
+                        Everything changed on the night of the <strong style="color: var(--mystic-purple);">Celestial Convergence</strong>,
+                        when the barriers between realms grew thin. Kayden stumbled upon an ancient artifact—the
+                        <em>Orb of Eternal Flame</em>—hidden beneath the ruins of a forgotten temple. The moment his fingers
+                        touched its surface, arcane energy surged through his veins like lightning through storm clouds.
+                    </p>
+                    <p style="margin-top: 1rem;">
+                        The power was overwhelming, chaotic, threatening to consume him entirely. Lesser mortals would have been
+                        destroyed instantly. But Kayden endured, his will unbreaking even as reality itself bent around him.
+                    </p>
+
+                    <h3 style="color: var(--gold); font-family: 'IM Fell English', serif; font-size: 1.4rem; margin: 2rem 0 1rem;">
+                        The Mentor's Guidance
+                    </h3>
+                    <p>
+                        In those critical first days, as raw power threatened to tear Kayden apart, it was <strong style="color: var(--gold);">
+                        Aarav Jajoo</strong> who kept him anchored to sanity. While Kayden possessed the power, Aarav possessed the
+                        wisdom to wield it. Night after night, Aarav stood vigil, researching ancient texts, consulting with mystics,
+                        learning the ways of magic so he could guide his friend through the transformation.
+                    </p>
+                    <p style="margin-top: 1rem;">
+                        "Power without purpose is destruction," Aarav taught him. "But power with wisdom? That is sovereignty."
+                    </p>
+                    <p style="margin-top: 1rem;">
+                        As Kayden's abilities grew, so too did Aarav's role. From best friend to mentor, from mentor to supervisor—
+                        Aarav became the balance to Kayden's might, the compass guiding unlimited power toward noble purpose.
+                    </p>
+
+                    <h3 style="color: var(--gold); font-family: 'IM Fell English', serif; font-size: 1.4rem; margin: 2rem 0 1rem;">
+                        The Ascension
+                    </h3>
+                    <p>
+                        Through trials that would break ordinary men—battling shadow beasts in the Void Between Worlds, mastering
+                        the Seven Elemental Seals, and surviving the Labyrinth of Endless Mirrors—Kayden grew in power and wisdom.
+                        And always, Aarav was there: strategizing, advising, tempering raw force with calculated precision.
+                    </p>
+                    <p style="margin-top: 1rem;">
+                        When Kayden finally stood atop the Summit of Ascension and claimed the Crown of Eternal Magic, transforming
+                        from mortal to legend, he turned to his best friend and declared: "I am the Wizard King, but you are my foundation.
+                        Without you, this crown would be meaningless."
+                    </p>
+
+                    <div class="supervisor-note" style="margin-top: 2rem;">
+                        <p style="text-align: center; font-size: 1.1rem;">
+                            <strong style="color: var(--gold);">Thus was forged the greatest partnership the magical realms have ever known:</strong>
+                        </p>
+                        <p style="text-align: center; margin-top: 1rem; font-size: 1.2rem;">
+                            <span style="color: var(--mystic-purple); font-weight: 600;">Kayden Wong</span>, the Wizard King—
+                            <em>wielder of infinite power</em>
+                        </p>
+                        <p style="text-align: center; margin-top: 0.5rem; font-size: 1.2rem;">
+                            <span style="color: var(--gold); font-weight: 600;">Aarav Jajoo</span>, Supreme Supervisor—
+                            <em>keeper of wisdom and balance</em>
+                        </p>
+                        <p style="text-align: center; margin-top: 1rem; font-style: normal;">
+                            Best friends who became legends. Brothers who changed the world.
+                        </p>
+                    </div>
+                </div>
+            </div>
         </section>
 
         <section>
@@ -631,6 +805,23 @@
                 document.documentElement.classList.remove('dark');
             }
         });
+
+        // Toggle origin story
+        function toggleOriginStory() {
+            const container = document.getElementById('originStoryContainer');
+            const button = document.getElementById('originButton');
+            const buttonText = button.querySelector('span:first-child');
+
+            if (container.classList.contains('expanded')) {
+                container.classList.remove('expanded');
+                button.classList.remove('expanded');
+                buttonText.textContent = 'Reveal the Origin Story';
+            } else {
+                container.classList.add('expanded');
+                button.classList.add('expanded');
+                buttonText.textContent = 'Hide the Origin Story';
+            }
+        }
     </script>
 </body>
 </html>
